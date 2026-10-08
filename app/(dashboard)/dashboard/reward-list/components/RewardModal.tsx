@@ -1,10 +1,11 @@
 import { number } from "better-auth";
-import { Reward } from "../../../../types/types";
+import { Reward, Tier, TierReference } from "../../../../types/types";
 import { useState } from "react";
 
 
 type RewardModalProps = {
     reward: Reward;
+    tiers?: TierReference[];
     onFormChange?: <K extends keyof Reward>(id: K, value: Reward[K]) => void;
     onFormClose: () => void;
     mode: "create" | "edit";
@@ -13,13 +14,15 @@ type RewardModalProps = {
     rewardDelete: () => void;
 };
 
-export default function RewardModal({reward, onFormClose, onFormChange, mode, rewardCreation, rewardUpdate, rewardDelete}: RewardModalProps){
+export default function RewardModal({reward, tiers, onFormClose, onFormChange, mode, rewardCreation, rewardUpdate, rewardDelete}: RewardModalProps){
     const [warningMessage, setWarningMessage] = useState(false);
     const [initialRewardInfo, setInitialRewardInfo] = useState<Reward>(reward);
+    const [dropDown, setDropdown] = useState(false);
 
-    const enableSave = initialRewardInfo.name !== reward.name || initialRewardInfo.cost !== reward.cost || initialRewardInfo.description !== reward.description;
-
-    console.log(enableSave)
+    const enableSave = (initialRewardInfo.name !== reward.name && reward.name.trim().length !== 0 && reward.cost !== "") || 
+                       (initialRewardInfo.cost !== reward.cost && reward.cost !== "")|| 
+                       (initialRewardInfo.description !== reward.description && reward.name.trim().length !== 0 && reward.cost !== "") ||
+                       (initialRewardInfo.tier !== reward.tier  && reward.name.trim().length !== 0 && reward.cost !== "");
 
     function confirmDelete(){
         setWarningMessage(true)
@@ -81,12 +84,43 @@ export default function RewardModal({reward, onFormClose, onFormChange, mode, re
                         </div>
                         <div>
                             <h1 className="font-bold pb-2">Tier Requirement</h1>
-                            <button id="dropdownButton" className="inline-flex justify-between items-center w-full px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                                <span id="selectedOption">Any Tier</span>
+                            <button onClick={() => setDropdown( prev => !prev)}  className="inline-flex justify-between items-center w-full px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <span id="selectedOption">{reward.tier?.name ?? "Any Tier" }</span>
                                 <svg className="w-5 h-5 ml-2 -mr-1 text-gray-400" xmlns="http://w3.org" viewBox="0 0 20 20" fill="currentColor">
                                 <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
                                 </svg>
                             </button>
+
+                            {dropDown && (
+                                <div className="absolute z-10 mt-1 rounded-md border border-gray-200 bg-white shadow-lg">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        onFormChange?.("tier", null)
+                                        setDropdown(false);
+                                    }}
+                                    className="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100"
+                                >
+                                    Any Tier
+                                </button>
+                    
+                                {tiers?.map(tier => (
+                                    <button
+                                        key={tier.id}
+                                        type="button"
+                                        onClick={() => {
+                                            onFormChange?.("tier", tier)
+                                            setDropdown(false);
+                                        }}
+                                        className="block w-full px-4 py-2 text-left text-sm hover:bg-gray-100"
+                                    >
+                                        {tier.name}
+                                    </button>
+                                ))}
+                            </div>
+                            )
+                                
+                            }
                         </div>
                     </div>
                 </div>

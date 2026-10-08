@@ -2,7 +2,7 @@ export type Reward={
     id?: string;
     name: string;
     description?: string;
-    tier?: string;
+    tier: TierReference | null;
     cost: number | "";
 }
 
@@ -23,10 +23,19 @@ export type Tier = {
     id?: string,
     name: string,
     points: number,
-    exclusiveRewards?: Reward[]
+    exclusiveRewards?: RewardReference[]
 }
 
 export type TierCustomizationInfo ={
     activated: boolean;
     tiers: Tier[]
+}
+
+export type TierReference ={
+    name: string,
+    id: string,
+}
+
+export type RewardReference = {
+    name: string
 }

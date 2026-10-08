@@ -1,7 +1,7 @@
 "use client"
 import RewardCard from "./components/RewardCard";
 import { useEffect, useState } from "react";
-import { Reward, Tier } from "../../../types/types";
+import { Reward, Tier, TierReference } from "../../../types/types";
 import { clientRequestHelper } from "@/app/library/api/clientRequestHelper";
 import RewardModal from "./components/RewardModal";
 import { useBusiness } from "../DashWrapper";
@@ -9,7 +9,7 @@ import { useBusiness } from "../DashWrapper";
 type ExpandReward= | {mode: "create"; reward: Reward} | {mode: "edit"; reward: Reward};
 type BusinessRewardInfo ={
     rewards: Reward[];
-    tiers?: Tier[];
+    tiers?: TierReference[];
 }
 
 export default function RewardList(){
@@ -25,13 +25,12 @@ export default function RewardList(){
                 const data: BusinessRewardInfo = await res.json();
     
                 if(!res.ok){
-                    setErrorMessage("there was an error getting tiers")
+                    setErrorMessage("there was an error getting rewards")
                     return
                 }
 
-                console.log(data);
-
                 setRewardsInfo(data);
+                console.log(data)
             } catch (error){
                 console.log("Submit form error", error);
                 return false
@@ -197,20 +196,26 @@ export default function RewardList(){
                 <h1 className="text-center mt-15 font-light text-[clamp(1.5rem,2cqi,1.75rem)]">Click add button and create a reward</h1>
             }
 
-            <div className="flex m-auto gap-15">
-                {rewardsInfo.rewards.map((reward, index) => (
-                    <RewardCard key= {reward.id} reward={reward} onClick={() => setExpandedReward({mode: "edit", reward: reward})}/>
-                ))}
-                <button onClick={()=>{setExpandedReward({mode: "create", reward:{name:"", cost:0, description:""}})}} className="cursor-pointer w-10 h-10 rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 text-white flex items-center justify-center shadow-lg transition-all m-auto" >
+            <div className="flex items-center gap-4  max-w-4xl mx-auto p-4">
+                <div className="flex-1 flex overflow-x-auto space-x-4 p-4 rounded-xl">
+                    {rewardsInfo.rewards.map((reward, index) => (
+                        <RewardCard key= {reward.id} reward={reward} onClick={() => setExpandedReward({mode: "edit", reward: reward})}/>
+                    ))}
+                    
+                </div>
+                <button onClick={()=>{setExpandedReward({mode: "create", reward:{name:"", cost:0, description:"", tier: null}})}} className="cursor-pointer w-10 h-10 rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 text-white flex items-center justify-center shadow-lg transition-all m-auto" >
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
                 </button>
             </div>
+            
+            
             {
                 expandedReward &&
                 <RewardModal 
                     reward={expandedReward.reward} 
+                    tiers={rewardsInfo.tiers}
                     onFormClose={() => setExpandedReward(null)}  
                     onFormChange={handleChange} 
                     mode={expandedReward.mode} 

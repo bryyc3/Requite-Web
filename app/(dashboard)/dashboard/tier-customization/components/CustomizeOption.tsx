@@ -25,7 +25,6 @@ export default function CustomizeOption({option, userInput, onChange, activated,
                   {option.popupInfo}
                 </InfoPopup>
               </div>
-              {option.hasInput ? (
                 <input
                   type={option.inputType}
                   className={`${activated ? "bg-gray-300 outline-1 outline-gray-400" : "bg-gray-100 text-gray-300"} rounded px-2 py-1 rounded text-center w-[50px] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none`}
@@ -33,11 +32,7 @@ export default function CustomizeOption({option, userInput, onChange, activated,
                   value={`${userInput}`}
                   onChange={(e) => change(option.inputId, e.target.value)}
                   disabled={!activated}
-                />) : (
-                <button className={`px-3 py-1 rounded ${activated ? "text-white cursor-pointer bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400": "text-gray-500 bg-gray-300"}`}>
-                  Add
-                </button>
-              )}
+                />
             </div>
     );
 }

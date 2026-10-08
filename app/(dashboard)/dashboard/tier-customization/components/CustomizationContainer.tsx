@@ -1,6 +1,6 @@
 import { Tier } from "@/app/types/types";
 import CustomizeOption from "./CustomizeOption";
-import { unstable_SuspenseList } from "react";
+import InfoPopup from "../../components/InfoPopup";
 
 type CustomizationContainerProps ={
     tierInfo: Tier,
@@ -12,8 +12,7 @@ type CustomizationContainerProps ={
 }
 
 const customizeOptions = [{header: "Tier Name", hasInput: true, inputSize: "100px", popupInfo:"Make each tier of your reward program distinct with custom tier names", inputId: "name", inputType: "text"}, 
-                          {header: "Points Required",  hasInput: true, inputSize: "50px", popupInfo:"Minimum amount of points users must cumulatively attain to reach tier", inputId: "points",  inputType: "number"},
-                          {header: "Exclusive Rewards",  hasInput: false, popupInfo:"Select rewards that will be only redeemable in this tier", inputId: "name",  inputType: "text"}]
+                          {header: "Points Required",  hasInput: true, inputSize: "50px", popupInfo:"Minimum amount of points users must cumulatively attain to reach tier", inputId: "points",  inputType: "number"}]
 
 export default function CustomizationContainer({tierInfo, saveTier, removeTier, activation, handleInput, enableSaveButton} : CustomizationContainerProps){
     return(
@@ -36,7 +35,21 @@ export default function CustomizationContainer({tierInfo, saveTier, removeTier, 
                     <CustomizeOption option={customizeOptions[0]} userInput={tierInfo.name} activated={activation} change={handleInput}/>
                     <CustomizeOption option={customizeOptions[1]} userInput={tierInfo.points} activated={activation} change={handleInput}/>
                 </div>
-                <CustomizeOption option={customizeOptions[2]} userInput={"none"} onChange={(value) => (null)} activated={activation} change={handleInput}/>
+                <div>
+                    <div className="flex items-center space-x-2 pb-2">
+                        <h1 className="font-bold text-[clamp(.1rem,2cqi,1.5rem)]">Exclusive Rewards</h1>
+                        <InfoPopup >Rewards that will be only redeemable in this tier (and tiers above)</InfoPopup>
+                    </div>
+                    {tierInfo.exclusiveRewards.length > 0 ?
+                            <div>
+                                {tierInfo.exclusiveRewards[0].name}
+                            </div> :
+                            <div>
+                                No rewards apart of this tier
+                            </div>
+                        
+                        } 
+                </div>
             </div>
         </div>
     )

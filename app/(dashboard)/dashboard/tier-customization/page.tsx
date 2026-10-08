@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import CustomizationContainer from "./components/CustomizationContainer";
 import TiersNav from "./components/TiersNav"
 import ToggleButton from "../components/ToggleButton";
-import { Tier, TierCustomizationInfo } from "@/app/types/types";
+import { Reward, Tier, TierCustomizationInfo } from "@/app/types/types";
 import { clientRequestHelper } from "@/app/library/api/clientRequestHelper";
 
 export default function TierCustomization({tierProgressionActivated}: {tierProgressionActivated: boolean}){
@@ -47,7 +47,8 @@ export default function TierCustomization({tierProgressionActivated}: {tierProgr
         if(!tierCustomization?.tiers[index].id){
             setInitialTierInfo({
                 name: "",
-                points: 0
+                points: 0,
+                exclusiveRewards: []
             })
             return
         }
@@ -77,7 +78,7 @@ export default function TierCustomization({tierProgressionActivated}: {tierProgr
             return
         }
 
-        setTierCustomization(prev =>({...tierCustomization, tiers: [...prev!.tiers, {name: "", points: 0}]}))
+        setTierCustomization(prev =>({...tierCustomization, tiers: [...prev!.tiers, {name: "", points: 0, exclusiveRewards: []}]}))
     }
 
     async function toggleTiers(activate: boolean, identifier: string): Promise<boolean>{
@@ -242,6 +243,7 @@ export default function TierCustomization({tierProgressionActivated}: {tierProgr
                         tiers: [{
                             name: "",
                             points: 0,
+                            exclusiveRewards:[]
                         }]
                     }
                 }
@@ -256,7 +258,8 @@ export default function TierCustomization({tierProgressionActivated}: {tierProgr
             if(tierCustomization?.tiers.length === 1){
                 setInitialTierInfo({
                     name:"",
-                    points: 0
+                    points: 0,
+                    exclusiveRewards: []
                 })
             } else {
                 setInitialTierInfo(tierCustomization?.tiers[index > 0 ? index-1 : 0]);
