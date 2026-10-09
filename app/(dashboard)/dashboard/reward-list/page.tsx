@@ -196,12 +196,16 @@ export default function RewardList(){
                 <h1 className="text-center mt-15 font-light text-[clamp(1.5rem,2cqi,1.75rem)]">Click add button and create a reward</h1>
             }
 
-            <div className="flex items-center gap-4  max-w-4xl mx-auto p-4">
-                <div className="flex-1 flex overflow-x-auto space-x-4 p-4 rounded-xl">
-                    {rewardsInfo.rewards.map((reward, index) => (
-                        <RewardCard key= {reward.id} reward={reward} onClick={() => setExpandedReward({mode: "edit", reward: reward})}/>
-                    ))}
-                    
+            <div className="flex items-center gap-4 max-w-4xl mx-auto p-4">
+                <div className="flex-1 flex overflow-x-auto space-x-4 rounded-xl ">
+                    <div className="flex-1 flex space-x-4 p-4 rounded-xl">
+                        {rewardsInfo.rewards.map((reward, index) => (
+                            <div key= {reward.id}  className="h-64 w-64 p-3">
+                                <RewardCard reward={reward} onClick={() => setExpandedReward({mode: "edit", reward: reward})}/>
+                            </div>
+                            
+                        ))}
+                    </div>
                 </div>
                 <button onClick={()=>{setExpandedReward({mode: "create", reward:{name:"", cost:0, description:"", tier: null}})}} className="cursor-pointer w-10 h-10 rounded-full bg-gradient-to-r from-orange-600 via-orange-500 to-orange-400 text-white flex items-center justify-center shadow-lg transition-all m-auto" >
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">

@@ -23,7 +23,7 @@ export type Tier = {
     id?: string,
     name: string,
     points: number,
-    exclusiveRewards?: RewardReference[]
+    exclusiveRewards: RewardReference[]
 }
 
 export type TierCustomizationInfo ={
@@ -37,5 +37,6 @@ export type TierReference ={
 }
 
 export type RewardReference = {
-    name: string
+    name: string,
+    cost: number | ""
 }

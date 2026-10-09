@@ -1,6 +1,7 @@
 import { Tier } from "@/app/types/types";
 import CustomizeOption from "./CustomizeOption";
 import InfoPopup from "../../components/InfoPopup";
+import RewardCard from "../../reward-list/components/RewardCard";
 
 type CustomizationContainerProps ={
     tierInfo: Tier,
@@ -41,14 +42,24 @@ export default function CustomizationContainer({tierInfo, saveTier, removeTier, 
                         <InfoPopup >Rewards that will be only redeemable in this tier (and tiers above)</InfoPopup>
                     </div>
                     {tierInfo.exclusiveRewards.length > 0 ?
-                            <div>
-                                {tierInfo.exclusiveRewards[0].name}
-                            </div> :
-                            <div>
-                                No rewards apart of this tier
+                        <div className="w-150 h-30">
+                            <div className="flex items-center gap-4 overflow-x-auto max-w-2xl mx-auto">
+                                    <div className="flex-1 flex space-x-4 p-4 rounded-xl">
+                                        {tierInfo.exclusiveRewards.map((reward, index) => (
+                                            <div className="w-40 h-30">
+                                                <RewardCard key= {reward.name} reward={{name: reward.name, cost: "", tier: {name: tierInfo.name, id: tierInfo.id!}}} />
+                                            </div>
+                                            
+                                        ))}
+                                        
+                                    </div>
                             </div>
+                        </div> :
+                        <div>
+                            No rewards apart of this tier
+                        </div>
                         
-                        } 
+                    } 
                 </div>
             </div>
         </div>
