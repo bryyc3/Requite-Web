@@ -15,6 +15,7 @@ async function handler(
         method: request.method,
         headers: {
             "Content-Type": request.headers.get("content-type") ?? "",
+            "X-Client-Type": "web",
         },
         body: body || undefined,
     });

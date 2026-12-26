@@ -6,6 +6,7 @@ export async function apiRequest(path: string, options: RequestInit = {}) {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
         ...options,
         headers: {
+            "X-Client-Type": "web",
             Cookie: requestHeaders.get('cookie') ?? "",
             ...options.headers,
         },
